@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a Phantom Blade Zero menu problem
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Menu version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console model and firmware
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game title ID and version
+      placeholder: PPSA34579 / 01.304.642
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the option, value and other enabled mods.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, clips or log excerpts
+      description: Remove personal details before posting.
