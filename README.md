@@ -10,6 +10,12 @@ A controller-operated PS5 mod menu with 42 controls across Player, Combat, Inven
 
 *Actual v1.0.0 gameplay capture on firmware 13.60. The image shows the interface. Individual feature evidence is listed below.*
 
+## Menu showcase
+
+Watch the 41-second portrait UI tour of every page and all 42 controls. This is a menu preview; see the feature-status table for gameplay verification and experimental limits.
+
+https://github.com/user-attachments/assets/79641895-4af7-4c1c-8678-884e695c4c48
+
 ## New in v1.0.0
 
 - A 330 × 380 main menu with all five categories visible. Longer pages expand to show every option without scrolling.
