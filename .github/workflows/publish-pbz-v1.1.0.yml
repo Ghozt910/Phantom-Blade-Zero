@@ -1,0 +1,29 @@
+name: Publish PBZ v1.1.0 compatibility update
+on:
+  push:
+    branches: [codex/publish-pbz-v1.1.0]
+    paths: [.release-upload/manifest.json]
+permissions:
+  contents: write
+concurrency:
+  group: pbz-release-v1.1.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Ghozt910/Phantom-Blade-Zero'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the exact publication commit
+        env:
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          git init publish
+          git -C publish remote add origin https://github.com/Ghozt910/Phantom-Blade-Zero.git
+          git -C publish fetch --depth=1 origin "$RELEASE_COMMIT"
+          git -C publish checkout --detach FETCH_HEAD
+      - name: Verify checksums and publish the release
+        working-directory: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .release-upload/publish.py
