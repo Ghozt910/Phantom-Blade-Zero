@@ -15,3 +15,6 @@ Native overlay-derived sources are GPL-3.0-or-later. Existing source notices and
 
 - Development assistance by OpenAI Codex.
 - Notification portrait supplied by Ghozt910, with a transparent circular cutout prepared using the built-in image editor.
+
+- Community startup-crash investigation: Higgs2023 supplied the detailed firmware 9.60 report in issue #4 and a separately tested patch in PR #5. This release uses the maintained compatibility implementation; that PR has not been merged.
+

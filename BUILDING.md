@@ -1,14 +1,16 @@
-# Building v1.0.0
+# Building the v1.1.0 compatibility fix
 
-The corresponding source archive includes the PBZ project files and the required Common FPS / shsrv source snapshot. Install the PS5 payload SDK and a compatible Ubuntu toolchain separately. The development build used SDK v0.50, Clang 18 for assembly, Clang++ 23 for host tests, Python 3 and Pillow for asset preparation.
+The source ZIP contains the corresponding PBZ sources, patched generated renderer files and required Common FPS/shsrv source snapshot. The PS5 payload SDK is installed separately. This build used SDK v0.50, Clang 18 for assembly, Clang++/Clang 23 for host regression checks and Python 3.
 
-1. Extract the source archive.
-2. Set `PBZ_OVERLAY_SOURCE` to the included `BuildDependencies/CommonFPS` directory. Use its Windows path for Windows Python and its Linux path for Ubuntu builds.
-3. Set `PS5_PAYLOAD_SDK` to the installed SDK’s Linux directory.
-4. Run `PhantomBladeZero/priority/prepare.py` with Windows Python and Pillow if regenerating the renderer.
-5. In Ubuntu, enter `PhantomBladeZero/priority`, run `bash test-startup.sh`, then `bash build-checked.sh`.
-6. Run `python3 verify.py` to tie the output ELF to the current source manifest.
+1. Extract the source ZIP.
+2. Set `PS5_PAYLOAD_SDK` to your installed SDK directory in Ubuntu/WSL.
+3. Set `PBZ_OVERLAY_SOURCE` to the included `BuildDependencies/CommonFPS` directory, or use the archive's relative default.
+4. Enter `PhantomBladeZero/priority` and run `mkdir -p build out`.
+5. Run `bash test-session.sh` and `bash test-bootstrap.sh`.
+6. Run `bash build.sh`, then `python3 tests/startup-artifact.py`.
 
-The output is `out/PhantomBladeZero-v1.0.0-candidate.elf`. The published ELF is a byte-identical copy named `PhantomBladeZero-v1.0.0.elf`.
+Use the supplied generated sources as-is. The older `prepare.py` renderer generator is not the build entry point for this patched snapshot.
 
-The included source and headers contain the exact notification portrait and menu artwork used for the published build. Keep source notices and dependency licenses when redistributing.
+The build output is `out/PhantomBladeZero-v1.1.0-test-candidate.elf`. The v1.1.0 download is a byte-identical copy of the tested candidate, publicly named `PhantomBladeZero-v1.1.0.elf`. Its internal version label remains `1.1.0-test`. Rebuilding on another setup is not promised to produce a byte-identical ELF; `SHA256SUMS.txt` identifies the published files.
+
+The package preserves source notices and licenses. Keep them when redistributing. `SOURCE-MANIFEST.json` records archive source-file hashes; the public validation summary intentionally excludes private device addresses, local paths and raw test logs.

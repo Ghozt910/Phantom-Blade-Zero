@@ -1,3 +1,9 @@
+## v1.1.0 compatibility update
+
+The feature evidence below is retained from v1.0.0. The new release fixes startup/controller handling, adds tested-session compatibility notes, and hides Graphics. It does not claim that every gameplay feature has been retested. The current async path was observed on 7.01 and PS5 Pro 13.60; earlier candidates were checked on 10.01 and a 13.60 PS5 30th Anniversary. Slow full feature initialization remains a known bug. See [RELEASE-NOTES.md](RELEASE-NOTES.md) for exact scope.
+
+---
+
 # Feature status for v1.0.0
 
 All 42 controls are present. The table records implemented behavior and the remaining checks. Perfect parries remain experimental. The all-visible menu, circular load notification and full unload/reload path have passed live checks on firmware 13.60.
@@ -46,3 +52,4 @@ All 42 controls are present. The table records implemented behavior and the rema
 | Quest Item | All 21 original choices mapped by stable keys to current typed native quest rows. Each English name independently verified from the game localization map; selection alone grants nothing. |
 | Quest Item Quantity | 1 by default; 10, 25, 50 or 99 per Apply press. Five-choice wrap/default and bounds tested. Requires renderer wording revision12. |
 | Add Selected Quest Item | One native inventory grant per X press. Live Colorful Pinwheel1 to2 passed; independent read-only comparison of all21 choices found only that item changed and maxima unchanged. Actual quest use, all21 grants, quest completion and later save persistence remain untested. No automatic retry after ambiguous results. |
+

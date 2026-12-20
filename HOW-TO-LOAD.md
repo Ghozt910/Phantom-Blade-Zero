@@ -1,12 +1,14 @@
-# Loading Phantom Blade Zero v1.0.0
+# Loading Phantom Blade Zero v1.1.0
 
-1. Open game build PPSA34579 / 01.304.642 in normal gameplay.
-2. Start your existing ps5debug-NG service and compatible ELF loader.
-3. Copy PhantomBladeZero-v1.0.0.elf to your loader’s payload folder, or send it through your existing loader.
-4. Start the ELF once. Wait for the right-side “Phantom Blade Zero” loaded notification with Ghozt910’s circular icon.
-5. Double-tap the touchpad surface lightly. Pressing the touchpad down is a separate game input.
+This is the startup/compatibility fix for v1.0.0. Supported game build: **PPSA34579 / 01.304.642**.
 
-## Menu controls
+1. Open the game in normal gameplay and start your existing ps5debug-NG service and compatible ELF loader.
+2. If a menu is already running, choose **Settings → Unload menu** and wait for the unloaded notification. Circle closes the panel but does not unload it.
+3. Load **PhantomBladeZero-v1.1.0.elf** once.
+4. The menu may appear while game features are still preparing. **Known bug:** preparation takes about 14 seconds in recent 7.01/PS5 Pro 13.60 sessions, and can take longer elsewhere. Wait for **Preparing game features** to disappear and entries to become available.
+5. Lightly double-tap the touchpad surface to open or close the menu. Do not physically click the touchpad for this gesture; a physical click remains a separate game input.
+
+## Controls
 
 | Input | Action |
 | --- | --- |
@@ -17,16 +19,20 @@
 | Circle | Return, or close from the main page |
 | L1 / R1 | Change pages |
 
-## No Clip
+No Clip uses the left stick to move, right stick to look, R1 to rise and L1 to descend. **R2 stops No Clip**, including in midair. Choose a safe landing place.
 
-While No Clip is enabled, use the left stick to move and the right stick to look. R1 rises and L1 descends. Press R2 to stop, including while airborne. Landing in inaccessible terrain can leave the character stuck.
+## Replacing an older build
 
-## Replacing a running menu
+Use **Settings → Unload menu** before loading this ELF. After a system/ShellUI crash, start from a clean console session before retesting. If an older menu cannot unload, restart the console, reopen the game and debug service, then load the new ELF once. Repeated payload loads during preparation do not make it faster.
 
-Choose Settings → Unload menu, press X and wait for the unloaded notification. Load the replacement ELF after cleanup completes. Circle closes the panel and keeps enabled effects running. A build older than the unload lifecycle may require a console restart once before upgrading.
+## Files and version label
 
-## Files on the PS5
+The menu creates `assets`, `logs` and `runtime` under `/data/PhantomBladeZero`. Diagnostic files include `logs/menu.log`, `logs/renderer.log` and `logs/startup.stage`; some may not exist after an early startup failure.
 
-The ELF creates `/data/PhantomBladeZero/assets`, `/data/PhantomBladeZero/logs` and `/data/PhantomBladeZero/runtime`. The circular icon is embedded in the ELF and published to its assets folder. Runtime files belong to the active instance. Logs are `menu.log`, `renderer.log` and `startup.stage`.
+The public release is **v1.1.0**. Internal logs/notifications can still show `1.1.0-test`, because the tested binary was renamed without recompiling it. Check `SHA256SUMS.txt` to identify the download.
 
-Firmware 13.60 was development-tested. Matching the supported game title and version is required.
+## Compatibility and bug reports
+
+7.01, 10.01 and 13.60 have live tests during this fix cycle, with different candidate/session coverage. The current async path was observed on 7.01 and PS5 Pro 13.60. Read the [release notes](RELEASE-NOTES.md) for exact scope; other firmware and game builds are not automatically supported.
+
+If loading still crashes or controls remain blocked, [report it](https://github.com/Ghozt910/Phantom-Blade-Zero/issues/new?template=bug_report.yml) with your console, firmware, game build, debug/loader versions and any available logs. Redact private information first.

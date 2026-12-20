@@ -2,9 +2,11 @@
 
 ### by: Ghozt910
 
-**v1.0.0**
+**v1.1.0 — Compatibility Update**
 
-A controller-operated PS5 mod menu with 42 controls across Player, Combat, Inventory, Movement and three Materials subpages. Settings includes a single Unload menu action.
+Fix for the first release’s startup, renderer and controller problems. [Download v1.1.0](https://github.com/Ghozt910/Phantom-Blade-Zero/releases/tag/v1.1.0) · [Release notes](RELEASE-NOTES.md)
+
+A controller-operated PS5 mod menu in one ELF, with Player, Combat, Inventory, Movement, World and Settings pages. Settings includes the Unload menu action.
 
 ![Phantom Blade Zero main menu in live gameplay](main-menu.png)
 
@@ -16,7 +18,16 @@ Watch the 41-second portrait UI tour of every page and all 42 controls. This is 
 
 https://github.com/user-attachments/assets/79641895-4af7-4c1c-8678-884e695c4c48
 
-## New in v1.0.0
+## Compatibility fixes in v1.1.0
+
+- Revised renderer startup, safer bootstrap state restoration and no raw syscall instructions in the injected renderer.
+- Improved surface double-tap handling and switching between game and menu controls in the tested sessions.
+- Responsive menu navigation while game features prepare; unavailable controls remain disabled until their checks finish.
+- Reduced repeated discovery reads, a verified startup read path with debug fallback, and nonblocking startup menu replies.
+- Remote unload helper publication fix. **Graphics is hidden completely.**
+- The same tested ELF is published without recompiling; internal logs may still identify it as `1.1.0-test`.
+
+## Menu layout retained from v1.0.0
 
 - A 330 × 380 main menu with all five categories visible. Longer pages expand to show every option without scrolling.
 - Padded highlights, bold selected text, right-aligned values and descriptions below the controls.
@@ -50,14 +61,27 @@ Read [all 42 feature statuses](FEATURE-STATUS.md) for the scope and limitations 
 
 ## Compatibility
 
-Game build **PPSA34579 / 01.304.642**. Firmware **13.60** was development-tested. Other game builds, console models and firmware combinations remain unverified.
+Game build **PPSA34579 / 01.304.642**.
+
+| Firmware / console | Tested scope in this compatibility-fix cycle |
+| --- | --- |
+| **7.01 / PS5 FAT** | Current async startup and feature binding; user reported working. Menu **3.0s**, full features **13.7s**. |
+| **10.01 / PS5** | Earlier compatibility candidates: double-tap, game/menu controls, action checks and unload/reload. Final async candidate not independently remeasured. |
+| **13.60 / PS5 30th Anniversary** | Earlier startup-reader candidate: double-tap and normal controls. Menu **2.2s**, features **14.0s** with a reused renderer. |
+| **13.60 / PS5 Pro** | Current async startup and bindings; user confirmed close/move/reopen and D-pad. Menu **2.6s**, features **13.7s**. |
+
+These are individual sessions, not a guarantee for every setup or every mod. **4.50, 9.60, 11.40 and 13.20 remain unverified for this update.** See [release notes](RELEASE-NOTES.md) for full validation scope and the distinction between measured candidates. The user-selected manual launch files were not independently hashed on the consoles; download checksums identify the published file.
 
 Use an existing compatible homebrew environment, ELF loader and ps5debug-NG service.
+
+## Known bug: slow game-feature initialization
+
+The menu can appear before game features are ready. **Unavailable / Preparing game features** may remain for about **14 seconds** in recent tests; some sessions, including earlier 10.01 tests, take **20 seconds or longer**. Wait for preparation to finish and do not repeatedly load the ELF. The eight-second target has not been reached. Crashes or permanently blocked controls are separate failures—please report them.
 
 ## Quick start
 
 1. Start the debug service and open the supported game in normal gameplay.
-2. Load **PhantomBladeZero-v1.0.0.elf** using your existing ELF loader.
+2. Load **PhantomBladeZero-v1.1.0.elf** using your existing ELF loader.
 3. Lightly double-tap the touchpad surface to open or close the menu.
 4. Use the D-pad to select or change values, X to apply, Circle to return or close, and L1/R1 to change pages.
 5. Before replacing a running build, choose **Settings → Unload menu** and wait for the unloaded notification.
@@ -71,7 +95,8 @@ Gameplay assists start OFF. See [HOW-TO-LOAD.md](HOW-TO-LOAD.md) for loading, fi
 - **Inventory** has Remnant Dust, medicine consumption, equipment upgrades, weapon grants and material browsing.
 - **Movement** has speed, jump, No Clip, Freeze Position and position actions.
 - **Materials** contains Upgrade Materials, Progression Items and Quest Items, with named selectors and quantities.
-- **Settings** contains Unload menu.
+- **World** contains Time, Weather and Fog controls; Traverse is available in Movement. Gameplay coverage varies by control.
+- **Settings** contains Appearance, saved preferences and Unload menu. Graphics is hidden.
 
 ## Limits
 
@@ -97,4 +122,5 @@ Enjoy my mod menus? ☕ Support my work and help keep the updates coming. Thanks
 
 ## Download ELF
 
-Download **PhantomBladeZero-v1.0.0.elf**, the corresponding source ZIP and **SHA256SUMS.txt** from the [v1.0.0 release](https://github.com/Ghozt910/Phantom-Blade-Zero/releases/tag/v1.0.0).
+Download **PhantomBladeZero-v1.1.0.elf**, the corresponding source ZIP and **SHA256SUMS.txt** from the [v1.1.0 release](https://github.com/Ghozt910/Phantom-Blade-Zero/releases/tag/v1.1.0).
+
