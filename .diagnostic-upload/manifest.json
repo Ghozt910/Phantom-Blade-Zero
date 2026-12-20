@@ -1,0 +1,188 @@
+{
+  "repository": "Ghozt910/Phantom-Blade-Zero",
+  "branch": "codex/fw960-diagnostic-r24",
+  "destination": "diagnostics/fw960-r24",
+  "stableTagUnchanged": "v1.1.0",
+  "assets": [
+    {
+      "name": "PhantomBladeZero-v1.1.0-fw960-r24-test.elf",
+      "bytes": 9515336,
+      "sha256": "7aa9c4c232463015ba816d5288881fffd93f4073fae12ccd5ac2eda6f6e947a8",
+      "gitBlobSha": "9672638df0c088bcb59bcb147099c76cacc5f6b0",
+      "compression": "gzip",
+      "transportBytes": 8450754,
+      "parts": [
+        {
+          "path": ".diagnostic-upload/parts/0-0000",
+          "bytes": 368640,
+          "sha256": "f58347b21a05a4eff48517f48d5e5f32465fdfb84834bf16a13692ef4d556ae5",
+          "gitBlobSha": "7270da00cffc8ff00099c8edb4b97108f47d28bb"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0001",
+          "bytes": 368640,
+          "sha256": "61a4cf399bf9ff4db9a6686b170e97fa1ddfcd124cc67ca4181b9bf5b1a66116",
+          "gitBlobSha": "e0af57f2bebaf4316f6f624e0471ddf6b88a07d9"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0002",
+          "bytes": 368640,
+          "sha256": "ca6322e4e79de1d04c8ce18d4432e16d3c3f9c01e0880937d515f3512f99cbf9",
+          "gitBlobSha": "b34d36b0b0d156de3b66d1d42af574fcb74fd68e"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0003",
+          "bytes": 368640,
+          "sha256": "f450a84c1ff734deac36e81a736f77bc2aff7aa3bba32a65c7411b565963bf3e",
+          "gitBlobSha": "06b19b61cac6272a37d90aba4a15509bd2571ca1"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0004",
+          "bytes": 368640,
+          "sha256": "0a8b9e2210f34b0e2080d7ed12c46732fd1a5f917b2f7950b38fa62542fa86e5",
+          "gitBlobSha": "14e9a8de088d81bd1642eb1b4d07c39dffa417a6"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0005",
+          "bytes": 368640,
+          "sha256": "176bf6fbfce22c2058e460d49aa61e0c2d227e9bc2dcf10a48c2149aab883315",
+          "gitBlobSha": "dbf892726aa0a748737a2a5436ff2bd9df518dfb"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0006",
+          "bytes": 368640,
+          "sha256": "aa0ae8d1a6667332779f20ac8dbb85ef33c30a8c6e1a6f4b627614f569a5f270",
+          "gitBlobSha": "2227e68846323a0a4e8aaa004271e64a773be4f1"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0007",
+          "bytes": 368640,
+          "sha256": "663849c0f69b7b53e363c574d5183a42616bcd3bffeea9c4088c7a17865eb6dd",
+          "gitBlobSha": "b0b0b33110dc13dcd506efae0ff0a88132874f42"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0008",
+          "bytes": 368640,
+          "sha256": "64b017a6ef0b7effd56dda1fce3c93a5a5184c997252ea0f310929d2fbe09f1c",
+          "gitBlobSha": "53dce9992bcb91dee190956354a08a6b58e71bbb"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0009",
+          "bytes": 368640,
+          "sha256": "871b208a65460a39cd1c3b0993766c6370db8915370371522dee0ef83abd507c",
+          "gitBlobSha": "152ac2224d1ea826aaba3a93395f1fb5fa051a25"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0010",
+          "bytes": 368640,
+          "sha256": "c45a439e4c6b204766c31bce951bf27303efba1ad428adc65fbc3762e24caea5",
+          "gitBlobSha": "1ca5e9b4d4fc58d43f34ef7805c5c92d04a675c6"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0011",
+          "bytes": 368640,
+          "sha256": "b8c0544ed9caa355b87461358355b4db614db533ea6b26a4cebd4ac0e75a419c",
+          "gitBlobSha": "1506a53d3c672662f7a53748cb8945195e6b3381"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0012",
+          "bytes": 368640,
+          "sha256": "71367f6c2f05855e45505130128bb205c530f30c00925cd64cfd79482b6156fa",
+          "gitBlobSha": "aa2a6e760604f5b937a23ebe0e821307b1ab5068"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0013",
+          "bytes": 368640,
+          "sha256": "8697583ff944be22e0f27ca12df51249218695bf23e921c8a9b9b38d67426136",
+          "gitBlobSha": "52ff33db87a1d054588ee572443dac7fc44c4d10"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0014",
+          "bytes": 368640,
+          "sha256": "081a9d3e03db02915bbc3956e736b24195da0dede1ca126c964ac727720f415d",
+          "gitBlobSha": "b4a80e690f5e551cabfc36d22a659d9a05f40cce"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0015",
+          "bytes": 368640,
+          "sha256": "c445a858490fa8ccab21c95e335cc571b47da68fa99decf3d187b1a108aa926e",
+          "gitBlobSha": "1ada02b420e112438d12edd498af4a5f0a85a298"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0016",
+          "bytes": 368640,
+          "sha256": "cab5dba69c91151138656f8e690f5b869e6a21293b4e9dd7a9691f8990bf8319",
+          "gitBlobSha": "418b2631e0b4fea2eb85de846568c090fb09ae9b"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0017",
+          "bytes": 368640,
+          "sha256": "9f8ecc21ff28d06dfb8bbd2e011ebfae037da551ef158e38ae1ad9af5c3a0b63",
+          "gitBlobSha": "9f4719acd8d030255c2471b6e50e7c9158e8a096"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0018",
+          "bytes": 368640,
+          "sha256": "7671526a2818d4d083c1b94158f9bd698454a77b9563ebc725e4f8fd05578d97",
+          "gitBlobSha": "c491fd0ef9b5c737640e17cf3239d0a13f357d0f"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0019",
+          "bytes": 368640,
+          "sha256": "8167c0b14372d053bafca52d8168e687e0fb09aebf7a3fb215c97366a2b7eb96",
+          "gitBlobSha": "b6ef804adaaab797d41b324e5e74dc5f78b83f83"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0020",
+          "bytes": 368640,
+          "sha256": "35a99b89b3ff00fd7468ad33f21446c60c675536f7c3ecd7f5dbb16ba0b81c4e",
+          "gitBlobSha": "3d10de9bf3d45414c39dd1ebd83d3df20699ad42"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0021",
+          "bytes": 368640,
+          "sha256": "689d77c7e86cb78653bd70aaeae8898b8f99fecd3237980a8dfdeb698887c957",
+          "gitBlobSha": "ac729db2bb9c1645905b667b5b79c4a043f7781e"
+        },
+        {
+          "path": ".diagnostic-upload/parts/0-0022",
+          "bytes": 340674,
+          "sha256": "178584e142a02d413e80a8480e622e78bae57a75e841012a1ec786be065c4c31",
+          "gitBlobSha": "c3011988f9c95ff76dd68e131859639c5fa4f028"
+        }
+      ]
+    },
+    {
+      "name": "PhantomBladeZero-v1.1.0-fw960-r24-test-source-update.zip",
+      "bytes": 44827,
+      "sha256": "920d43da08956292360f52838257c73a58d5ffc0654c36861498950f33576514",
+      "gitBlobSha": "8df646dc3838d50d627889894dcdcd0bacbaca69",
+      "compression": "none",
+      "transportBytes": 44827,
+      "parts": [
+        {
+          "path": ".diagnostic-upload/parts/1-0000",
+          "bytes": 44827,
+          "sha256": "920d43da08956292360f52838257c73a58d5ffc0654c36861498950f33576514",
+          "gitBlobSha": "8df646dc3838d50d627889894dcdcd0bacbaca69"
+        }
+      ]
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 232,
+      "sha256": "ff67c99ae130fd9c5db0e68da7362d07879040e017066ac95b82e55099abbf7a",
+      "gitBlobSha": "d7966347ec281cb0900ab72545af1111beceb2ca",
+      "compression": "none",
+      "transportBytes": 232,
+      "parts": [
+        {
+          "path": ".diagnostic-upload/parts/2-0000",
+          "bytes": 232,
+          "sha256": "ff67c99ae130fd9c5db0e68da7362d07879040e017066ac95b82e55099abbf7a",
+          "gitBlobSha": "d7966347ec281cb0900ab72545af1111beceb2ca"
+        }
+      ]
+    }
+  ]
+}

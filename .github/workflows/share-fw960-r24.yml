@@ -1,0 +1,29 @@
+name: Share issue 4 firmware 9.60 diagnostic r24
+on:
+  push:
+    branches: [codex/fw960-diagnostic-r24]
+    paths: [.diagnostic-upload/manifest.json]
+permissions:
+  contents: write
+concurrency:
+  group: pbz-issue4-fw960-r24
+  cancel-in-progress: false
+jobs:
+  share:
+    if: github.repository == 'Ghozt910/Phantom-Blade-Zero'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch exact diagnostic transport commit
+        env:
+          DIAGNOSTIC_COMMIT: ${{ github.sha }}
+        run: |
+          git init diagnostic
+          git -C diagnostic remote add origin https://github.com/Ghozt910/Phantom-Blade-Zero.git
+          git -C diagnostic fetch --depth=1 origin "$DIAGNOSTIC_COMMIT"
+          git -C diagnostic checkout --detach FETCH_HEAD
+      - name: Verify and share only diagnostic branch files
+        working-directory: diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .diagnostic-upload/publish.py
